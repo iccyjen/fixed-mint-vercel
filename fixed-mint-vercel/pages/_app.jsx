@@ -1,14 +1,15 @@
-import '../styles/globals.css';
-import { ThirdwebProvider } from "@thirdweb-dev/react";
+import "@/styles/globals.css";
+import { ThirdwebProvider } from "thirdweb/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-function MyApp({ Component, pageProps }) {
-  // Use NEXT_PUBLIC_CHAIN for flexibility
-  const chain = process.env.NEXT_PUBLIC_CHAIN || "sepolia";
+const queryClient = new QueryClient();
+
+export default function App({ Component, pageProps }) {
   return (
-    <ThirdwebProvider activeChain={chain}>
-      <Component {...pageProps} />
-    </ThirdwebProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThirdwebProvider>
+        <Component {...pageProps} />
+      </ThirdwebProvider>
+    </QueryClientProvider>
   );
 }
-
-export default MyApp;
